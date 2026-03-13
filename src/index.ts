@@ -14,14 +14,16 @@ program
   .description('Command-line interface for the Grocy household management REST API')
   .version('0.1.0');
 
-// Initialize client
-const config = getConfig();
-const client = new GrocyClient(config);
+// Lazy initialize client - only when a command is actually invoked
+function getClient(): GrocyClient {
+  const config = getConfig();
+  return new GrocyClient(config);
+}
 
-// Register subcommands
-program.addCommand(createShoppingCommand(client));
-program.addCommand(createPantryCommand(client));
-program.addCommand(createMealPlanCommand(client));
+// Register subcommands with lazy client initialization
+program.addCommand(createShoppingCommand(getClient));
+program.addCommand(createPantryCommand(getClient));
+program.addCommand(createMealPlanCommand(getClient));
 
 // Parse arguments
 program.parse(process.argv);

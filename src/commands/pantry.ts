@@ -47,7 +47,7 @@ interface ExpiringProduct {
   days_until_expiry: number;
 }
 
-export function createPantryCommand(client: GrocyClient): Command {
+export function createPantryCommand(getClient: () => GrocyClient): Command {
   const pantry = new Command('pantry')
     .description('Manage pantry and stock');
 
@@ -57,6 +57,7 @@ export function createPantryCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (options) => {
       try {
+        const client = getClient();
         const items = await client.get<StockItem[]>('/api/stock');
 
         if (options.json) {
@@ -93,6 +94,7 @@ export function createPantryCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (productId, options) => {
       try {
+        const client = getClient();
         const details = await client.get<ProductDetails>(`/api/stock/products/${productId}`);
 
         if (options.json) {
@@ -130,6 +132,7 @@ export function createPantryCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (productId, options) => {
       try {
+        const client = getClient();
         const body: any = {
           amount: parseFloat(options.amount)
         };
@@ -163,6 +166,7 @@ export function createPantryCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (productId, options) => {
       try {
+        const client = getClient();
         const body: any = {
           amount: parseFloat(options.amount)
         };
@@ -191,6 +195,7 @@ export function createPantryCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (options) => {
       try {
+        const client = getClient();
         const days = parseInt(options.days);
         const items = await client.get<ExpiringProduct[]>(`/api/stock/volatile?expiring_days=${days}`);
 

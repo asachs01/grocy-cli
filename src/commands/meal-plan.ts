@@ -32,7 +32,7 @@ interface Recipe {
   product_id?: number;
 }
 
-export function createMealPlanCommand(client: GrocyClient): Command {
+export function createMealPlanCommand(getClient: () => GrocyClient): Command {
   const mealPlan = new Command('meal-plan')
     .description('Manage meal plans');
 
@@ -44,6 +44,7 @@ export function createMealPlanCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (options) => {
       try {
+        const client = getClient();
         let endpoint = '/api/objects/meal_plan';
         const params: string[] = [];
 
@@ -99,6 +100,7 @@ export function createMealPlanCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (options) => {
       try {
+        const client = getClient();
         const body: any = {
           day: options.day,
           type: options.type,
@@ -141,6 +143,7 @@ export function createMealPlanCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (recipeId, options) => {
       try {
+        const client = getClient();
         const recipe = await client.get<Recipe>(`/api/objects/recipes/${recipeId}`);
 
         if (options.json) {
@@ -171,6 +174,7 @@ export function createMealPlanCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (entryId, options) => {
       try {
+        const client = getClient();
         const result = await client.delete(`/api/objects/meal_plan/${entryId}`);
 
         if (options.json) {

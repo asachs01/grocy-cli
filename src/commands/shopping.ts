@@ -16,7 +16,7 @@ interface ShoppingListItem {
   };
 }
 
-export function createShoppingCommand(client: GrocyClient): Command {
+export function createShoppingCommand(getClient: () => GrocyClient): Command {
   const shopping = new Command('shopping')
     .description('Manage shopping lists');
 
@@ -26,6 +26,7 @@ export function createShoppingCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (options) => {
       try {
+        const client = getClient();
         const items = await client.get<ShoppingListItem[]>('/api/objects/shopping_list');
 
         if (options.json) {
@@ -64,6 +65,7 @@ export function createShoppingCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (name, options) => {
       try {
+        const client = getClient();
         const body: any = {
           note: name,
           amount: parseFloat(options.amount)
@@ -92,6 +94,7 @@ export function createShoppingCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (itemId, options) => {
       try {
+        const client = getClient();
         const result = await client.delete(`/api/objects/shopping_list/${itemId}`);
 
         if (options.json) {
@@ -110,6 +113,7 @@ export function createShoppingCommand(client: GrocyClient): Command {
     .option('--json', 'Output as JSON')
     .action(async (options) => {
       try {
+        const client = getClient();
         const result = await client.post('/api/stock/shoppinglist/clear');
 
         if (options.json) {
