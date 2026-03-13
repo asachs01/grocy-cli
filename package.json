@@ -1,0 +1,43 @@
+{
+  "name": "@asachs01/grocy-cli",
+  "version": "0.1.0",
+  "description": "Command-line interface for the Grocy household management REST API",
+  "main": "dist/index.js",
+  "bin": {
+    "grocy": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "grocy",
+    "cli",
+    "household",
+    "inventory",
+    "shopping-list"
+  ],
+  "author": "Aaron Sachs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asachs01/grocy-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asachs01/grocy-cli/issues"
+  },
+  "homepage": "https://github.com/asachs01/grocy-cli#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cli-table3": "^0.6.5",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.68",
+    "typescript": "^5.7.2"
+  }
+}
